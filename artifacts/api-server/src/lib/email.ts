@@ -24,7 +24,9 @@ if (GMAIL_USER && GMAIL_APP_PASSWORD) {
 function createTransport() {
   if (!GMAIL_USER || !GMAIL_APP_PASSWORD) return null;
   return nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false, // STARTTLS — port 465 (SSL) times out on some cloud providers
     auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
   });
 }
